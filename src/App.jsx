@@ -25,6 +25,12 @@ function App() {
           completed: false,
         };
         return [newTodo, ...state];
+        case "toggle_todo":
+          return state.map((item) => 
+             item.id === action.id 
+             ? {...item, completed: !item.completed}
+             :item
+          );
       default:
         return state;
     }
@@ -36,7 +42,12 @@ function App() {
       <h1>Created A To-Do-List</h1>
       {todo.map((todo) => (
         
-        <p key={todo.id}><input type = "checkbox"/> {todo.title} </p>
+        <p key={todo.id}>
+          <input type = "checkbox" onChange={()=>dispatch({ type: "toggle_todo", id: todo.id })}/> {todo.title}
+          <button>Edit</button>
+          <button>Delete</button>    
+          
+       </p>
         
       ))}
 <input value = {newTodo} onChange={(e)=> setNewTodo (e.target.value)} ></input>
